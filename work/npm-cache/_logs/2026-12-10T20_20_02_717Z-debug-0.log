@@ -1,0 +1,39 @@
+0 verbose cli R:\work\node-toolchain\node.exe R:\work\node-toolchain\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v20.18.0
+3 silly config load:file:R:\work\node-toolchain\npm\npmrc
+4 silly config load:file:R:\work\.npmrc
+5 silly config load:file:C:\Users\w.i\.npmrc
+6 silly config load:file:R:\work\node-toolchain\etc\npmrc
+7 verbose title npm view @wordpress/wordpress version description repository.url
+8 verbose argv "view" "@wordpress/wordpress" "version" "description" "repository.url" "--json"
+9 verbose logfile logs-max:10 dir:R:\work\npm-cache\_logs\2026-12-10T20_20_02_717Z-
+10 verbose logfile R:\work\npm-cache\_logs\2026-12-10T20_20_02_717Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 http fetch GET 404 https://registry.npmjs.org/@wordpress%2fwordpress 2272ms (cache skip)
+14 verbose stack HttpErrorGeneral: 404 Not Found - GET https://registry.npmjs.org/@wordpress%2fwordpress - Not found
+14 verbose stack     at R:\work\node-toolchain\npm\node_modules\npm-registry-fetch\lib\check-response.js:95:15
+14 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+14 verbose stack     at async RegistryFetcher.packument (R:\work\node-toolchain\npm\node_modules\pacote\lib\registry.js:90:19)
+14 verbose stack     at async #getData (R:\work\node-toolchain\npm\lib\commands\view.js:135:20)
+14 verbose stack     at async #viewPackage (R:\work\node-toolchain\npm\lib\commands\view.js:112:28)
+14 verbose stack     at async View.exec (R:\work\node-toolchain\npm\lib\commands\view.js:70:5)
+14 verbose stack     at async Npm.exec (R:\work\node-toolchain\npm\lib\npm.js:207:9)
+14 verbose stack     at async module.exports (R:\work\node-toolchain\npm\lib\cli\entry.js:74:5)
+15 verbose statusCode 404
+16 verbose pkgid @wordpress/wordpress@*
+17 error code E404
+18 error 404 Not Found - GET https://registry.npmjs.org/@wordpress%2fwordpress - Not found
+19 error 404
+20 error 404  '@wordpress/wordpress@*' is not in this registry.
+21 error 404
+22 error 404 Note that you can also install from a
+23 error 404 tarball, folder, http url, or git url.
+24 verbose cwd R:\work
+25 verbose os Windows_NT 10.0.19045
+26 verbose node v20.18.0
+27 verbose npm  v10.8.2
+28 verbose exit 1
+29 verbose code 1
+30 error A complete log of this run can be found in: R:\work\npm-cache\_logs\2026-12-10T20_20_02_717Z-debug-0.log

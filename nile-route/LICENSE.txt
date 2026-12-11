@@ -1,0 +1,1 @@
+Nile Route theme code and SVG artwork are provided for the user's project. Generated raster landscape images are illustrative assets included in this prototype. Third-party WordPress, PHP, GSAP, Lenis and Vite libraries are not bundled in this archive; consult each library's license when installing development dependencies.

@@ -1,0 +1,20 @@
+0 verbose cli R:\work\node-toolchain\node.exe R:\work\node-toolchain\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v20.18.0
+3 silly config load:file:R:\work\node-toolchain\npm\npmrc
+4 silly config load:file:R:\work\.npmrc
+5 silly config load:file:C:\Users\w.i\.npmrc
+6 silly config load:file:R:\work\node-toolchain\etc\npmrc
+7 verbose title npm view node-win-x64@24.18.0 version dist.unpackedSize engines
+8 verbose argv "view" "node-win-x64@24.18.0" "version" "dist.unpackedSize" "engines" "--json"
+9 verbose logfile logs-max:10 dir:R:\work\npm-cache\_logs\2026-12-10T20_19_20_005Z-
+10 verbose logfile R:\work\npm-cache\_logs\2026-12-10T20_19_20_005Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 http fetch GET 200 https://registry.npmjs.org/node-win-x64 4060ms (cache miss)
+14 verbose cwd R:\work
+15 verbose os Windows_NT 10.0.19045
+16 verbose node v20.18.0
+17 verbose npm  v10.8.2
+18 verbose exit 0
+19 info ok

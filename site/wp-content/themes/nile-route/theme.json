@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "860px", "wideSize": "1360px" },
+    "color": { "palette": [
+      { "slug": "deep-nile", "name": "Deep Nile", "color": "#102D32" },
+      { "slug": "pharaoh-gold", "name": "Pharaoh Gold", "color": "#C9A45C" },
+      { "slug": "ivory-sand", "name": "Ivory Sand", "color": "#F7F3EA" },
+      { "slug": "desert-sand", "name": "Desert Sand", "color": "#D8C3A5" },
+      { "slug": "charcoal", "name": "Charcoal", "color": "#172124" },
+      { "slug": "white", "name": "Pure White", "color": "#FFFFFF" }
+    ] },
+    "typography": { "fluid": true, "fontFamilies": [
+      { "fontFamily": "Cormorant Garamond, Georgia, serif", "slug": "editorial", "name": "Editorial" },
+      { "fontFamily": "Manrope, Segoe UI, sans-serif", "slug": "interface", "name": "Interface" },
+      { "fontFamily": "Cinzel, Georgia, serif", "slug": "inscription", "name": "Inscription" }
+    ] }
+  },
+  "styles": { "color": { "background": "#F7F3EA", "text": "#172124" }, "typography": { "fontFamily": "Manrope, Segoe UI, sans-serif", "lineHeight": "1.65" } }
+}

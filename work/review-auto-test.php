@@ -1,0 +1,5 @@
+<?php
+require dirname(__DIR__).'/site/wp-load.php';
+$title=$argv[2]??'';$mode=$argv[1]??'';global $wpdb;
+if($mode==='verify'){$row=$wpdb->get_row($wpdb->prepare("SELECT ID,post_status,post_type FROM {$wpdb->posts} WHERE post_type=%s AND post_title=%s ORDER BY ID DESC LIMIT 1",'nile_review',$title));if(!$row){fwrite(STDERR,"No review record created\n");exit(2);}echo "record={$row->ID}; type={$row->post_type}; status={$row->post_status}; rating=".get_post_meta($row->ID,'_nile_review_rating',true)."; email_saved=".(get_post_meta($row->ID,'_nile_review_email',true)!==''?'yes':'no')."\n";if($row->post_status!=='publish'){exit(3);}}
+if($mode==='cleanup'){$ids=$wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type=%s AND post_title=%s",'nile_review',$title));foreach($ids as $id){wp_delete_post((int)$id,true);}echo 'removed='.count($ids)."\n";}

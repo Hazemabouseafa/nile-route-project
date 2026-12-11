@@ -1,0 +1,36 @@
+0 verbose cli R:\work\node-toolchain\node.exe R:\work\node-toolchain\npm\bin\npm-cli.js
+1 info using npm@10.8.2
+2 info using node@v20.18.0
+3 silly config load:file:R:\work\node-toolchain\npm\npmrc
+4 silly config load:file:R:\work\.npmrc
+5 silly config load:file:C:\Users\w.i\.npmrc
+6 silly config load:file:R:\work\node-toolchain\etc\npmrc
+7 verbose title npm view @wp-playground/cli@3.0.0 engines dependencies.@php-wasm/node dependencies.@wp-playground/wordpress-builds
+8 verbose argv "view" "@wp-playground/cli@3.0.0" "engines" "dependencies.@php-wasm/node" "dependencies.@wp-playground/wordpress-builds" "--json"
+9 verbose logfile logs-max:10 dir:R:\work\npm-cache\_logs\2026-12-10T20_20_37_667Z-
+10 verbose logfile R:\work\npm-cache\_logs\2026-12-10T20_20_37_667Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 http fetch GET 200 https://registry.npmjs.org/@wp-playground%2fcli 689ms (cache revalidated)
+14 verbose stack Error: No match found for version 3.0.0
+14 verbose stack     at #getData (R:\work\node-toolchain\npm\lib\commands\view.js:192:27)
+14 verbose stack     at async #viewPackage (R:\work\node-toolchain\npm\lib\commands\view.js:112:28)
+14 verbose stack     at async View.exec (R:\work\node-toolchain\npm\lib\commands\view.js:70:5)
+14 verbose stack     at async Npm.exec (R:\work\node-toolchain\npm\lib\npm.js:207:9)
+14 verbose stack     at async module.exports (R:\work\node-toolchain\npm\lib\cli\entry.js:74:5)
+15 verbose statusCode 404
+16 verbose pkgid @wp-playground/cli@3.0.0
+17 error code E404
+18 error 404 No match found for version 3.0.0
+19 error 404
+20 error 404  '@wp-playground/cli@3.0.0' is not in this registry.
+21 error 404
+22 error 404 Note that you can also install from a
+23 error 404 tarball, folder, http url, or git url.
+24 verbose cwd R:\work
+25 verbose os Windows_NT 10.0.19045
+26 verbose node v20.18.0
+27 verbose npm  v10.8.2
+28 verbose exit 1
+29 verbose code 1
+30 error A complete log of this run can be found in: R:\work\npm-cache\_logs\2026-12-10T20_20_37_667Z-debug-0.log
