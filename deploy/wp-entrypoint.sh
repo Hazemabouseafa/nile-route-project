@@ -43,7 +43,21 @@ chown -R www-data:www-data "${DATA_DIR}" "${WP_ROOT}/wp-content/uploads" "${WP_R
 su -s /bin/sh www-data -c "NILE_WP_ROOT='${WP_ROOT}' NILE_DATA_DIR='${DATA_DIR}' php '${DEPLOY_DIR}/bootstrap-wp.php'"
 
 APP_PORT="${PORT:-80}"
-sed -ri "s/^Listen [0-9]+/Listen ${APP_PORT}/" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${APP_PORT}>/" /etc/apache2/sites-available/000-default.conf
+case "${APP_PORT}" in
+  ''|*[!0-9]*) APP_PORT="80" ;;
+esac
+
+if [ "${APP_PORT}" != "80" ]; then
+  printf "Listen 80\nListen %s\n" "${APP_PORT}" > /etc/apache2/ports.conf
+  sed -ri "s|<VirtualHost \*:[0-9]+( \*:[0-9]+)?>|<VirtualHost *:80 *:${APP_PORT}>|" /etc/apache2/sites-available/000-default.conf
+  cat > /etc/apache2/nile-proxy-port.conf <<EOF
+Header always edit Location "^(https?://[^/:]+):${APP_PORT}(/.*)?$" "\$1\$2" env=NILE_PROXIED
+Header edit Location "^(https?://[^/:]+):${APP_PORT}(/.*)?$" "\$1\$2" env=NILE_PROXIED
+EOF
+else
+  printf "Listen 80\n" > /etc/apache2/ports.conf
+  sed -ri "s|<VirtualHost \*:[0-9]+( \*:[0-9]+)?>|<VirtualHost *:80>|" /etc/apache2/sites-available/000-default.conf
+  : > /etc/apache2/nile-proxy-port.conf
+fi
 
 exec apache2-foreground

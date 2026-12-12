@@ -15,7 +15,7 @@ WordPress website and custom `nile-route` editorial theme for **Nile Route Trans
 1. **Source:** Connect repository `Hazemabouseafa/nile-route-project` (branch `main`).
 2. **Build Pack:** Select **Dockerfile**.
 3. **Base Directory:** `/`
-4. **Ports Exposes:** `80`
+4. **Ports Exposes:** `80` (do **not** map host port `3000`; Coolify defaults some resources to `3000`, and if `PORT=3000` is present in environment variables the container also handles it cleanly without leaking `:3000` in redirects)
 5. **Persistent Storage (Recommended):** Mount two volumes so database edits and uploaded media persist across redeploys:
    - `/var/www/site-data` (SQLite database & runtime salts)
    - `/var/www/html/wp-content/uploads` (WordPress media library)
