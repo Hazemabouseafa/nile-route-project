@@ -82,7 +82,9 @@ if ( PHP_SAPI !== 'cli' ) {
 	$nile_internal_port = getenv( 'PORT' );
 	$nile_fwd_port      = isset( $_SERVER['HTTP_X_FORWARDED_PORT'] ) ? trim( explode( ',', (string) $_SERVER['HTTP_X_FORWARDED_PORT'] )[0] ) : '';
 	$nile_is_proxied    = ( '' !== $nile_fwd_port ) || ! empty( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) || ! empty( $_SERVER['HTTP_X_FORWARDED_HOST'] );
-	if (
+	if ( in_array( $nile_fwd_port, array( '80', '443' ), true ) ) {
+		$nile_host = preg_replace( '/:\d+$/', '', $nile_host );
+	} elseif (
 		is_string( $nile_internal_port )
 		&& preg_match( '/^\d+$/', $nile_internal_port )
 		&& ! in_array( $nile_internal_port, array( '80', '443' ), true )
