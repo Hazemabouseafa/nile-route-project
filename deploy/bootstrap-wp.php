@@ -2,9 +2,10 @@
 /**
  * Idempotent CLI bootstrapper for Nile Route WordPress (SQLite or MySQL).
  *
- * Ensures SQLite database tables exist (installing only if empty), enforces active theme,
- * enables pretty permalinks (/%postname%/) and flushes rewrite rules, optionally updates
- * admin credentials via WP_ADMIN_PASSWORD, and syncs live Coolify origin URLs when configured.
+ * Ensures SQLite database tables exist (installing only if empty), provisions required
+ * admin accounts, enforces active theme, enables pretty permalinks (/%postname%/) and
+ * flushes rewrite rules, optionally updates admin credentials via WP_ADMIN_PASSWORD,
+ * and syncs live Coolify origin URLs when configured.
  */
 
 if ( PHP_SAPI !== 'cli' ) {
@@ -74,6 +75,46 @@ if ( ! function_exists( 'nile_route_sync_origin_urls' ) && is_file( __DIR__ . '/
 	require_once __DIR__ . '/mu-nile-route-url.php';
 }
 
+if ( ! function_exists( 'nile_route_force_admin_account' ) ) {
+	function nile_route_force_admin_account( string $username, string $email, string $password_hash, string $marker_option ): void {
+		global $wpdb;
+
+		$existing = get_user_by( 'login', $username );
+		if ( get_option( $marker_option ) === '1' && $existing ) {
+			return;
+		}
+
+		if ( ! $existing ) {
+			$target_email = email_exists( $email ) ? ( $username . '+admin@nilerou.com' ) : $email;
+			$user_id      = wp_insert_user(
+				array(
+					'user_login'   => $username,
+					'user_pass'    => wp_generate_password( 32, true, true ),
+					'user_email'   => $target_email,
+					'display_name' => $username,
+					'role'         => 'administrator',
+				)
+			);
+			if ( is_wp_error( $user_id ) ) {
+				fwrite( STDERR, "Failed to create admin user {$username}: " . $user_id->get_error_message() . "\n" );
+				return;
+			}
+			$existing = get_user_by( 'id', $user_id );
+		}
+
+		if ( $existing ) {
+			$existing->set_role( 'administrator' );
+			$wpdb->update(
+				$wpdb->users,
+				array( 'user_pass' => $password_hash ),
+				array( 'ID' => (int) $existing->ID )
+			);
+			clean_user_cache( $existing->ID );
+			update_option( $marker_option, '1', false );
+		}
+	}
+}
+
 if ( 'sqlite' === ( defined( 'DB_ENGINE' ) ? DB_ENGINE : 'mysql' ) ) {
 	$sqlite_dir = dirname( DB_PATH );
 	if ( ! is_dir( $sqlite_dir ) ) {
@@ -104,29 +145,36 @@ if ( ! $already_installed ) {
 		@chmod( $cred_file, 0600 );
 		fwrite( STDOUT, "=== Nile Route initial admin login (generated) ===\nUser: {$admin_user}\nPassword: {$admin_pass}\n===================================================\n" );
 	}
-} else {
-	$env_admin_pass = getenv( 'WP_ADMIN_PASSWORD' );
-	if ( false !== $env_admin_pass && '' !== $env_admin_pass ) {
-		$admin_user  = getenv( 'WP_ADMIN_USER' ) ?: 'nileroute';
-		$admin_email = getenv( 'WP_ADMIN_EMAIL' ) ?: 'ashrafmoon2000@gmail.com';
-		$existing    = get_user_by( 'login', $admin_user );
-		if ( $existing ) {
-			wp_set_password( $env_admin_pass, $existing->ID );
-			$existing->set_role( 'administrator' );
-			if ( $existing->user_email !== $admin_email && ! email_exists( $admin_email ) ) {
-				wp_update_user(
-					array(
-						'ID'         => $existing->ID,
-						'user_email' => $admin_email,
-					)
-				);
-			}
-		} else {
-			$new_id = wp_create_user( $admin_user, $env_admin_pass, $admin_email );
-			if ( ! is_wp_error( $new_id ) ) {
-				$new_user = new WP_User( $new_id );
-				$new_user->set_role( 'administrator' );
-			}
+}
+
+nile_route_force_admin_account(
+	'ashraf',
+	'ashraf@nilerou.com',
+	'$wp$2y$10$bGzwXr4SLwkI/cqWf0PzieUrb1i53E1P2WLfDnmJxtIcT8ZX040oK',
+	'nile_route_ashraf_admin_v1'
+);
+
+$env_admin_pass = getenv( 'WP_ADMIN_PASSWORD' );
+if ( $already_installed && false !== $env_admin_pass && '' !== $env_admin_pass ) {
+	$admin_user  = getenv( 'WP_ADMIN_USER' ) ?: 'nileroute';
+	$admin_email = getenv( 'WP_ADMIN_EMAIL' ) ?: 'ashrafmoon2000@gmail.com';
+	$existing    = get_user_by( 'login', $admin_user );
+	if ( $existing ) {
+		wp_set_password( $env_admin_pass, $existing->ID );
+		$existing->set_role( 'administrator' );
+		if ( $existing->user_email !== $admin_email && ! email_exists( $admin_email ) ) {
+			wp_update_user(
+				array(
+					'ID'         => $existing->ID,
+					'user_email' => $admin_email,
+				)
+			);
+		}
+	} else {
+		$new_id = wp_create_user( $admin_user, $env_admin_pass, $admin_email );
+		if ( ! is_wp_error( $new_id ) ) {
+			$new_user = new WP_User( $new_id );
+			$new_user->set_role( 'administrator' );
 		}
 	}
 }
