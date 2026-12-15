@@ -215,6 +215,11 @@ if ( $home_page && get_option( 'show_on_front' ) !== 'page' ) {
 	update_option( 'page_on_front', (int) $home_page->ID );
 }
 
+if ( get_option( 'nile_route_destinations_seeded_v1' ) !== '1' && function_exists( 'nile_route_seed_default_destinations_if_empty' ) ) {
+	nile_route_seed_default_destinations_if_empty();
+	update_option( 'nile_route_destinations_seeded_v1', '1', false );
+}
+
 $needs_rewrite_flush = false;
 if ( ! get_option( 'permalink_structure' ) ) {
 	update_option( 'permalink_structure', '/%postname%/' );

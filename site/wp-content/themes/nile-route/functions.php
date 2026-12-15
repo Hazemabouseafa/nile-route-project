@@ -66,6 +66,22 @@ add_action('wp_head','nile_route_social_meta',4);
 function nile_route_document_title(string $title): string { if (is_singular() && !defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION') && !defined('SEOPRESS_VERSION')) { return (string)(get_post_meta(get_queried_object_id(),'_nile_seo_title',true) ?: $title); } return $title; }
 add_filter('pre_get_document_title','nile_route_document_title');
 
+function nile_route_resolve_url(string $path_or_url, string $fallback = '/'): string {
+	$raw = trim($path_or_url);
+	if ('' === $raw) {
+		$raw = $fallback;
+	}
+	if (str_starts_with($raw, '#') || preg_match('#^(?:https?:|mailto:|tel:)#i', $raw)) {
+		return $raw;
+	}
+	return home_url('/' . ltrim($raw, '/'));
+}
+
+function nile_route_multiline_items(string $raw): array {
+	$lines = preg_split('/\r\n|\r|\n/', $raw) ?: [];
+	return array_values(array_filter(array_map('trim', $lines), static fn(string $line): bool => '' !== $line));
+}
+
 function nile_route_phone(): string { return (string)get_theme_mod('nile_route_phone', '+201008942985'); }
 function nile_route_whatsapp_url(string $message = ''): string { $number = preg_replace('/\D+/', '', (string)get_theme_mod('nile_route_whatsapp','201008942985')); return 'https://wa.me/' . rawurlencode($number) . ($message !== '' ? '?text=' . rawurlencode($message) : ''); }
 function nile_route_about_whatsapp_url(): string { return nile_route_whatsapp_url(__('Hello Nile Route, I would like to know more about private transfers and your services.','nile-route')); }
